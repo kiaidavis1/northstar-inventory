@@ -3,6 +3,7 @@ const app = express();
 
 const WAREHOUSE_URL = 'http://localhost:4000/warehouse/stock';
 const POLL_INTERVAL_MS = 5 * 60 * 1000; // 5 minutes, per spec
+//const POLL_INTERVAL_MS = 10 * 1000; // 10 seconds, just for testing
 const TRACKED_SKUS = ['SKU-123', 'SKU-456', 'SKU-789'];
 
 // In-memory cache - just a plain object living in RAM
@@ -35,7 +36,7 @@ async function pollWarehouse() {
 pollWarehouse();
 setInterval(pollWarehouse, POLL_INTERVAL_MS);
 
-// The query endpoint — reads from cache, never touches the warehouse directly
+// The query endpoint; reads from cache, never touches the warehouse directly
 app.get('/stock/:sku', (req, res) => {
   const sku = req.params.sku;
   const cached = stockCache[sku];
@@ -47,4 +48,4 @@ app.get('/stock/:sku', (req, res) => {
   res.json({ sku, ...cached });
 });
 
-app.listen(3000, () => console.log('Inventory sync service running on http://localhost:3000'));`1   `
+app.listen(3000, () => console.log('Inventory sync service running on http://localhost:3000'));
